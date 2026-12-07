@@ -122,21 +122,21 @@ Register an organization, create a driver and vehicle, then assign a delivery. R
 
 **API reference** (all routes under `/api`; protected routes require a bearer token).
 
-| Method | Path |
-| --- | --- |
-| GET | `/health` |
-| POST | `/register` |
-| POST | `/login` |
-| GET | `/drivers` |
-| POST | `/drivers` |
-| GET | `/vehicles` |
-| POST | `/vehicles` |
-| POST | `/locations` |
-| POST | `/nearby` |
-| GET | `/deliveries` |
-| POST | `/deliveries` |
-| PATCH | `/deliveries/:id` |
-| GET | `/history/:id` |
+| Method | Path              |
+| ------ | ----------------- |
+| GET    | `/health`         |
+| POST   | `/register`       |
+| POST   | `/login`          |
+| GET    | `/drivers`        |
+| POST   | `/drivers`        |
+| GET    | `/vehicles`       |
+| POST   | `/vehicles`       |
+| POST   | `/locations`      |
+| POST   | `/nearby`         |
+| GET    | `/deliveries`     |
+| POST   | `/deliveries`     |
+| PATCH  | `/deliveries/:id` |
+| GET    | `/history/:id`    |
 
 ## 🧪 <a id="testing"></a>Testing
 
@@ -156,16 +156,6 @@ Host the NestJS API and its backing services on a Docker VPS or a compatible man
 For Vercel, select `web` as the project root and set `API_INTERNAL_URL` to the public HTTPS API **origin**, without `/api`. The existing Next.js rewrite adds `/api` automatically. Set the backend `CORS_ORIGINS` to the appropriate web origins.
 Set `NEXT_PUBLIC_SOCKET_URL` to the HTTPS API origin as well; ensure the proxy supports WebSocket upgrades.
 For Expo builds, set `EXPO_PUBLIC_API_URL` to the HTTPS API base including `/api`.
-
-## 🚧 <a id="project-status"></a>Project Status
-
-Foreground GPS only. No background tracking, commercial map tiles, route optimization or push notifications. Redis pub/sub is not durable; manual refresh is available. The local queue is unencrypted and sign-out discards pending events. Use synthetic data.
-
-Full dependency-backed builds and end-to-end deployment were not verified during initial assembly. Run the tests and validate the deployed flows before treating this as a public demo.
-
-## 🖼️ <a id="assets"></a>Assets
-
-The hero image is a conceptual product illustration, not a captured application screenshot. Place the previously generated `fleettrack_logistics_dashboard.png` in `assets/readme/` in the repository. Replace it with real screenshots when available.
 
 ## 👨‍💻 <a id="author"></a>Author
 
