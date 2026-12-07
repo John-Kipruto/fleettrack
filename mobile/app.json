@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "FleetTrack",
+    "slug": "fleettrack",
+    "version": "1.0.0",
+    "android": {
+      "package": "com.portfolio.fleettrack"
+    },
+    "ios": {
+      "bundleIdentifier": "com.portfolio.fleettrack"
+    }
+  }
+}

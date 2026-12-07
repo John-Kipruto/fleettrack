@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-local-demo-password}
+      POSTGRES_DB: app
+    volumes:
+    - data:/var/lib/postgresql/data
+    - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U app
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+  api:
+    build: ./api
+    environment:
+      DATABASE_URL: postgresql://app:${DB_PASSWORD:-local-demo-password}@db:5432/app
+      JWT_SECRET: ${JWT_SECRET:-fleettrack-local-demo-secret-change-before-deploying-123}
+      REDIS_URL: redis://redis:6379
+      CORS_ORIGINS: http://localhost:3500,http://localhost:8081
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+    - 127.0.0.1:3501:3001
+  web:
+    build: ./web
+    ports:
+    - 127.0.0.1:3500:3000
+    depends_on:
+    - api
+volumes:
+  data: null
